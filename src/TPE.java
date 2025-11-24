@@ -6,8 +6,11 @@ public class TPE implements Payment {
 
 
     @Override
-    public String Pay(double amount) {
+    public String pay(double amount) {
+        if (amount > money) {
+            return "TPE : Solde insuffisant ! Solde disponible = " + money;
+        }
         money -= amount;
-        return money + "";
+        return "TPE : Paiement de " + amount + " effectué. Nouveau solde = " + money;
     }
 }

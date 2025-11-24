@@ -4,10 +4,12 @@ import lombok.AllArgsConstructor;
 public class VISA implements Payment {
     private double money;
 
-
     @Override
-    public String Pay(double amount) {
+    public String pay(double amount) {
+        if (amount > money) {
+            return "VISA : Solde insuffisant ! Solde disponible = " + money;
+        }
         money -= amount;
-        return money + "";
+        return "VISA : Paiement de " + amount + " effectué. Nouveau solde = " + money;
     }
 }

@@ -7,8 +7,11 @@ public class Cheque implements Payment {
 
 
     @Override
-    public String Pay(double amount) {
+    public String pay(double amount) {
+        if (amount > money) {
+            return "Cheque : Solde insuffisant ! Solde disponible = " + money;
+        }
         money -= amount;
-        return money + "";
+        return "Cheque : Paiement de " + amount + " effectué. Nouveau solde = " + money;
     }
 }

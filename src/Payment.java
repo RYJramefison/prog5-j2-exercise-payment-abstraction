@@ -1,4 +1,4 @@
 public interface Payment {
 
-    String Pay(double amount);
+    String pay(double amount);
 }

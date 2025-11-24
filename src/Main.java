@@ -2,15 +2,21 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-//        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-//        // to see how IntelliJ IDEA suggests fixing it.
-//        System.out.printf("Hello and welcome!");
-//
-//        for (int i = 1; i <= 5; i++) {
-//            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-//            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-//            System.out.println("i = " + i);
-//        }
-        String payment = new Cheque(34.4).Pay(4);
+
+                // carte VISA
+                Customer customer = new Customer("Jean", new VISA(300));
+
+                customer.payer(100);
+                customer.payer(250);
+
+                // MobileMoney payment
+                customer.setPaymentMethod(new MobileMoney(500));
+                customer.payer(200);
+
+                // especes payment
+                customer.setPaymentMethod(new Espece(50));
+                customer.payer(70);
+                customer.payer(30);
+
     }
 }
